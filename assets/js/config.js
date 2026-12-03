@@ -84,8 +84,8 @@ window.WEDDING = {
      Khi endpoint còn trống, lời chúc chỉ lưu trên máy người gửi (chế độ thử). */
   wishes: {
     enabled: true,
-    endpoint: '',   // link Web App của Apps Script, dạng https://script.google.com/macros/s/…/exec
-    sheetUrl: '',   // (không bắt buộc) link Google Sheet, để mở nhanh từ trang quản lý
+    endpoint: 'https://script.google.com/macros/s/AKfycbz8M5UsJVW4ehQAOXnUsUtPyag3no4H2z3Ny5bVBINQIeL7kd6bdb8CKEJO-AheSe07/exec',   // link Web App của Apps Script, dạng https://script.google.com/macros/s/…/exec
+    sheetUrl: 'https://docs.google.com/spreadsheets/d/1-PygbFt3lx7jpn9CQ1LLgbHnVQCh9cFTGuWQdST4A8I/edit?gid=1160326493#gid=1160326493',   // (không bắt buộc) link Google Sheet, để mở nhanh từ trang quản lý
     pageSize: 6,    // số lời chúc hiện trước khi bấm "Xem thêm"
     // gợi ý bấm nhanh: [chữ trên nút, câu được điền vào ô lời chúc]
     suggestions: [
