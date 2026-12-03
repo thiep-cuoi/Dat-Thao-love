@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tạo thiệp cá nhân · Tiến Đạt &amp; Phương Thảo</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#4a0b12">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Great+Vibes&amp;family=Montserrat:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin">
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="quan-ly.html">
+      <span class="brand__mono" data-bind="mono">Đ&amp;T</span>
+      <span class="brand__text"><b data-bind="couple">Tiến Đạt &amp; Phương Thảo</b><small>Quản lý thiệp mời</small></span>
+    </a>
+    <nav class="nav" aria-label="Trang quản lý">
+      <a href="quan-ly.html" data-page="quan-ly"><svg class="icon" aria-hidden="true"><use href="#ic-users"/></svg><span>Khách<span class="nav__long"> mời</span></span></a>
+      <a href="tao-thiep.html" data-page="tao-thiep"><svg class="icon" aria-hidden="true"><use href="#ic-plus"/></svg><span>Tạo<span class="nav__long"> thiệp</span></span></a>
+      <a href="index.html" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#ic-eye"/></svg><span>Xem<span class="nav__long"> thiệp</span></span></a>
+    </nav>
+  </div>
+</header>
+
+<div class="banner" id="fileBanner" role="note" hidden>
+  <svg class="icon" aria-hidden="true"><use href="#ic-info"/></svg>
+  <p>Bạn đang mở trang từ máy tính nên link thiệp chỉ mở được trên máy này.
+    Đưa thư mục <b>thiep-online</b> lên mạng (xem <b>HUONG-DAN.md</b>) rồi điền địa chỉ trang ở <a href="quan-ly.html#cai-dat">Cài đặt</a> để có link gửi cho khách.</p>
+</div>
+
+<main class="wrap">
+  <div class="page-head">
+    <div>
+      <p class="eyebrow" id="modeEyebrow">Thiệp cá nhân</p>
+      <h1 id="pageTitle">Tạo thiệp mời</h1>
+      <p class="lead" id="pageLead">Thiệp sẽ ghi đúng tên và cách xưng hô với từng khách. Bên phải là bản xem trước — giống hệt điều khách nhìn thấy.</p>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Cách tạo thiệp" id="tabs">
+    <button type="button" role="tab" id="tab-single" aria-controls="single" aria-selected="true"><svg class="icon" aria-hidden="true"><use href="#ic-heart"/></svg>Một khách</button>
+    <button type="button" role="tab" id="tab-bulk" aria-controls="bulk" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#ic-users"/></svg><span>Nhiều khách<span class="tab__long"> cùng lúc</span></span></button>
+  </div>
+
+  <div class="create-grid">
+    <div class="create-main">
+
+      <!-- ============ MỘT KHÁCH ============ -->
+      <section id="single" role="tabpanel" aria-labelledby="tab-single">
+        <form class="panel" id="form" novalidate autocomplete="off">
+          <fieldset class="fieldset">
+            <legend>Thiệp của</legend>
+            <div class="side-pick" id="sidePick"></div>
+          </fieldset>
+
+          <div class="field">
+            <label for="name">Tên khách mời <span class="muted small">(hiện trên thiệp)</span></label>
+            <input class="input input--lg" id="name" name="name" maxlength="80" placeholder="Ví dụ: Anh Minh, Cô chú Hùng, Gia đình bác Tâm" required>
+            <div class="chips" id="prefixChips" aria-label="Thêm danh xưng"><span class="chips__label">Danh xưng:</span></div>
+            <div class="chips" id="suffixChips" aria-label="Thêm vào cuối tên"><span class="chips__label">Đi cùng:</span></div>
+            <p class="warn" id="dupWarn" hidden><svg class="icon" aria-hidden="true"><use href="#ic-alert"/></svg><span></span></p>
+            <p class="warn" id="nameError" hidden><svg class="icon" aria-hidden="true"><use href="#ic-alert"/></svg><span>Hãy nhập tên khách mời.</span></p>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="pronoun">Xưng hô với khách</label>
+              <button class="btn btn--ghost btn--sm" type="button" id="pronounAuto" hidden>Tự động theo tên</button>
+            </div>
+            <input class="input" id="pronoun" name="pronoun" maxlength="40" placeholder="anh, chị, bạn, cô chú…">
+            <p class="pronoun-sample" id="pronounSample" aria-live="polite"></p>
+            <p class="hint">Tự điền theo danh xưng ở đầu tên — sửa lại nếu cần.</p>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="message">Lời nhắn riêng <span class="muted small">(không bắt buộc)</span></label>
+              <span class="counter" id="msgCount">0 / 300</span>
+            </div>
+            <textarea class="input" id="message" name="message" rows="3" maxlength="300" placeholder="Vài dòng gửi riêng người này, sẽ hiện ngay dưới thiệp mời."></textarea>
+          </div>
+
+          <details class="more" id="more">
+            <summary>Thông tin để quản lý <small>— nhóm, số điện thoại, ghi chú (khách không thấy)</small></summary>
+            <div class="more__body">
+              <div class="grid2" style="margin-top:0;gap:14px">
+                <div class="field">
+                  <label for="group">Nhóm</label>
+                  <input class="input" id="group" name="group" maxlength="40" list="groupList" placeholder="Họ hàng, Bạn đại học, Đồng nghiệp…">
+                  <datalist id="groupList"></datalist>
+                </div>
+                <div class="field" style="margin-top:0">
+                  <label for="phone">Số điện thoại / Zalo</label>
+                  <input class="input" id="phone" name="phone" maxlength="30" inputmode="tel" placeholder="09…">
+                </div>
+              </div>
+              <div class="field">
+                <label for="note">Ghi chú</label>
+                <textarea class="input" id="note" name="note" rows="2" maxlength="300" placeholder="Ví dụ: đi 2 người, cần đón ở ga…"></textarea>
+              </div>
+            </div>
+          </details>
+
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit" id="saveBtn"><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg><span>Lưu &amp; tạo link</span></button>
+            <button class="btn btn--ghost" type="button" id="resetBtn">Làm mới</button>
+            <a class="btn btn--ghost" href="quan-ly.html" id="cancelEdit" hidden>Huỷ sửa</a>
+          </div>
+        </form>
+
+        <section class="panel result" id="result" hidden tabindex="-1" aria-labelledby="resTitle">
+          <div class="result__head">
+            <span class="result__ok"><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg></span>
+            <div>
+              <h3 id="resTitle">Thiệp đã sẵn sàng</h3>
+              <p id="resSub">Đã lưu vào danh sách khách mời.</p>
+            </div>
+          </div>
+          <label class="label" for="resLink">Link thiệp riêng</label>
+          <div class="linkbox" style="margin-top:6px">
+            <input class="input" id="resLink" readonly>
+            <button class="btn" type="button" id="resCopyLink"><svg class="icon" aria-hidden="true"><use href="#ic-copy"/></svg>Chép link</button>
+          </div>
+          <p class="label">Lời mời gửi kèm</p>
+          <pre class="msg" id="resMsg" style="margin-top:6px"></pre>
+          <div class="result__actions">
+            <button class="btn btn--gold" type="button" id="resCopyMsg"><svg class="icon" aria-hidden="true"><use href="#ic-chat"/></svg>Chép lời mời</button>
+            <button class="btn" type="button" id="resShare" hidden><svg class="icon" aria-hidden="true"><use href="#ic-share"/></svg>Chia sẻ</button>
+            <a class="btn" id="resOpen" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#ic-external"/></svg>Mở thiệp</a>
+            <button class="btn btn--ghost" type="button" id="resNew"><svg class="icon" aria-hidden="true"><use href="#ic-plus"/></svg>Tạo thiệp khác</button>
+          </div>
+        </section>
+      </section>
+
+      <!-- ============ NHIỀU KHÁCH ============ -->
+      <section id="bulk" role="tabpanel" aria-labelledby="tab-bulk" hidden>
+        <div class="panel">
+          <fieldset class="fieldset">
+            <legend>Thiệp của</legend>
+            <div class="side-pick" id="bulkSidePick"></div>
+          </fieldset>
+
+          <div class="field">
+            <label for="bulkInput">Danh sách khách — mỗi dòng một người</label>
+            <textarea class="input input--code" id="bulkInput" rows="9" spellcheck="false"
+              placeholder="Anh Minh | Bạn đại học | 0912 345 678&#10;Chị Lan &amp; người thương | Đồng nghiệp&#10;Cô chú Hùng | Họ hàng&#10;Gia đình bác Tâm"></textarea>
+            <p class="hint">Có thể dán thẳng từ Excel (các cột: <b>Tên</b>, <b>Nhóm</b>, <b>Số điện thoại</b>) hoặc ngăn bằng dấu <code>|</code>. Chỉ cần cột tên.</p>
+          </div>
+
+          <div class="field">
+            <label for="bulkGroup">Nhóm chung <span class="muted small">(cho những dòng không ghi nhóm)</span></label>
+            <input class="input" id="bulkGroup" maxlength="40" list="groupList" placeholder="Ví dụ: Bạn cấp 3">
+          </div>
+
+          <div class="field" id="bulkPreviewBox" hidden>
+            <div class="label-row">
+              <span class="label">Xem trước</span>
+              <span class="counter" id="bulkSummary"></span>
+            </div>
+            <div class="bulk-scroll">
+              <table class="bulk-table">
+                <thead><tr><th>Tên trên thiệp</th><th>Xưng hô</th><th>Nhóm</th><th class="col-phone">SĐT</th><th></th></tr></thead>
+                <tbody id="bulkRows"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn--primary" type="button" id="bulkSave" disabled><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg><span>Tạo thiệp</span></button>
+            <button class="btn btn--ghost" type="button" id="bulkClear">Xoá ô nhập</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ XEM TRƯỚC ============ -->
+    <aside class="preview" aria-label="Xem trước thiệp">
+      <div class="preview__head">
+        <span class="label">Xem trước</span>
+        <a id="previewOpen" href="index.html?pv=1" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#ic-external"/></svg>Mở toàn màn hình</a>
+      </div>
+      <div class="phone">
+        <div class="phone__screen" id="phoneScreen">
+          <iframe id="previewFrame" title="Xem trước thiệp mời" src="index.html?pv=1" loading="lazy"></iframe>
+        </div>
+      </div>
+      <p class="hint">Bấm “Mở Thiệp” trong khung để xem bên trong. Bản xem trước không phát nhạc.</p>
+    </aside>
+  </div>
+</main>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/shared.js"></script>
+<script src="assets/js/admin.js"></script>
+<script src="assets/js/tao-thiep.js"></script>
+</body>
+</html>

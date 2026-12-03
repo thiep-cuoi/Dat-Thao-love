@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Quản lý thiệp mời · Tiến Đạt &amp; Phương Thảo</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#4a0b12">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Great+Vibes&amp;family=Montserrat:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin">
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="quan-ly.html">
+      <span class="brand__mono" data-bind="mono">Đ&amp;T</span>
+      <span class="brand__text"><b data-bind="couple">Tiến Đạt &amp; Phương Thảo</b><small>Quản lý thiệp mời</small></span>
+    </a>
+    <nav class="nav" aria-label="Trang quản lý">
+      <a href="quan-ly.html" data-page="quan-ly"><svg class="icon" aria-hidden="true"><use href="#ic-users"/></svg><span>Khách<span class="nav__long"> mời</span></span></a>
+      <a href="tao-thiep.html" data-page="tao-thiep"><svg class="icon" aria-hidden="true"><use href="#ic-plus"/></svg><span>Tạo<span class="nav__long"> thiệp</span></span></a>
+      <a href="index.html" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#ic-eye"/></svg><span>Xem<span class="nav__long"> thiệp</span></span></a>
+    </nav>
+  </div>
+</header>
+
+<div class="banner" id="fileBanner" role="note" hidden>
+  <svg class="icon" aria-hidden="true"><use href="#ic-info"/></svg>
+  <p>Bạn đang mở trang từ máy tính nên link thiệp chỉ mở được trên máy này.
+    Đưa thư mục <b>thiep-online</b> lên mạng (xem <b>HUONG-DAN.md</b>) rồi điền địa chỉ trang ở mục <a href="#cai-dat">Cài đặt</a> để có link gửi cho khách.</p>
+</div>
+
+<main class="wrap">
+  <div class="page-head">
+    <div>
+      <p class="eyebrow">Thiệp mời online</p>
+      <h1>Danh sách khách mời</h1>
+      <p class="lead">Mỗi khách có một link thiệp riêng mang tên họ. Sao chép lời mời, gửi qua Zalo / Messenger rồi đánh dấu “Đã gửi” để theo dõi.</p>
+    </div>
+    <div class="page-head__actions">
+      <a class="btn btn--primary" href="tao-thiep.html"><svg class="icon" aria-hidden="true"><use href="#ic-plus"/></svg>Tạo thiệp mới</a>
+    </div>
+  </div>
+
+  <section class="stats" id="stats" aria-label="Tổng quan"></section>
+  <section class="events" id="events" aria-label="Hai buổi tiệc"></section>
+
+  <section class="panel section-gap" id="danh-sach" aria-labelledby="listTitle">
+    <div class="panel__head">
+      <h2 id="listTitle">Khách mời</h2>
+      <p id="listCount" aria-live="polite"></p>
+    </div>
+
+    <div class="toolbar" id="toolbar">
+      <label class="search">
+        <span class="sr-only">Tìm khách</span>
+        <svg class="icon" aria-hidden="true"><use href="#ic-search"/></svg>
+        <input class="input" id="q" type="search" placeholder="Tìm tên, nhóm, số điện thoại…" autocomplete="off">
+      </label>
+      <div class="seg" role="radiogroup" aria-label="Lọc theo bên">
+        <label><input type="radio" name="fSide" value="" checked><span>Tất cả</span></label>
+        <label><input type="radio" name="fSide" value="trai"><span>Nhà trai</span></label>
+        <label><input type="radio" name="fSide" value="gai"><span>Nhà gái</span></label>
+      </div>
+      <select class="input" id="fStatus" aria-label="Lọc theo trạng thái">
+        <option value="">Mọi trạng thái</option>
+        <option value="unsent">Chưa gửi</option>
+        <option value="sent">Đã gửi</option>
+      </select>
+      <select class="input" id="fGroup" aria-label="Lọc theo nhóm">
+        <option value="">Mọi nhóm</option>
+      </select>
+      <select class="input" id="fSort" aria-label="Sắp xếp">
+        <option value="new">Mới tạo trước</option>
+        <option value="name">Tên A → Z</option>
+        <option value="unsent">Chưa gửi lên đầu</option>
+      </select>
+    </div>
+
+    <div id="listBox"></div>
+  </section>
+
+  <section class="panel section-gap" id="loi-chuc" aria-labelledby="wishTitle">
+    <div class="panel__head">
+      <div>
+        <h2 id="wishTitle">Lời chúc</h2>
+        <p id="wishSub">Lời chúc khách gửi trong thiệp</p>
+      </div>
+      <div class="panel__tools" id="wishTools"></div>
+    </div>
+    <div id="wishBox"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="panel" id="du-lieu" aria-labelledby="dataTitle">
+      <div class="panel__head">
+        <h2 id="dataTitle">Dữ liệu</h2>
+      </div>
+      <p class="hint" style="margin:-6px 0 14px">Danh sách chỉ lưu trong trình duyệt của máy này. Hãy <b>sao lưu</b> thường xuyên và dùng <b>khôi phục</b> khi chuyển sang máy khác.</p>
+      <div class="data-actions">
+        <div class="data-row">
+          <span class="data-row__ic"><svg class="icon" aria-hidden="true"><use href="#ic-download"/></svg></span>
+          <div><b>Xuất ra Excel</b><span>File .csv kèm link &amp; lời mời của từng khách</span></div>
+          <button class="btn btn--sm" type="button" id="exportCsv">Tải file</button>
+        </div>
+        <div class="data-row">
+          <span class="data-row__ic"><svg class="icon" aria-hidden="true"><use href="#ic-download"/></svg></span>
+          <div><b>Sao lưu</b><span>File .json chứa toàn bộ danh sách &amp; cài đặt</span></div>
+          <button class="btn btn--sm" type="button" id="backup">Sao lưu</button>
+        </div>
+        <div class="data-row">
+          <span class="data-row__ic"><svg class="icon" aria-hidden="true"><use href="#ic-upload"/></svg></span>
+          <div><b>Khôi phục</b><span>Chọn file sao lưu .json — gộp vào danh sách hiện có</span></div>
+          <button class="btn btn--sm" type="button" id="restoreBtn">Chọn file</button>
+          <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="cai-dat" aria-labelledby="setTitle">
+      <div class="panel__head">
+        <h2 id="setTitle">Cài đặt</h2>
+      </div>
+      <form id="settingsForm" novalidate>
+        <div class="field">
+          <label for="baseUrl">Địa chỉ trang thiệp (sau khi đưa lên mạng)</label>
+          <input class="input" id="baseUrl" type="url" inputmode="url" placeholder="https://ten-ban.github.io/thiep-cuoi/" autocomplete="off" spellcheck="false">
+          <p class="hint">Link gửi khách sẽ bắt đầu bằng: <code id="baseNow"></code></p>
+        </div>
+        <div class="field">
+          <div class="label-row">
+            <label for="template">Mẫu lời mời khi sao chép</label>
+            <button class="btn btn--ghost btn--sm" type="button" id="tplReset">Dùng mẫu gốc</button>
+          </div>
+          <textarea class="input" id="template" rows="5" spellcheck="false"></textarea>
+          <p class="hint">Bấm để chèn:</p>
+          <div class="keys" id="tplKeys"></div>
+          <p class="hint" style="margin-top:6px">Ví dụ với khách “Anh Minh” (nhà trai):</p>
+          <pre class="msg" id="tplSample"></pre>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn--primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg>Lưu cài đặt</button>
+        </div>
+      </form>
+      <div class="danger-zone">
+        <p>Xoá toàn bộ danh sách khách trên máy này (nên sao lưu trước).</p>
+        <button class="btn btn--danger btn--sm" type="button" id="clearAll"><svg class="icon" aria-hidden="true"><use href="#ic-trash"/></svg>Xoá toàn bộ</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/shared.js"></script>
+<script src="assets/js/admin.js"></script>
+<script src="assets/js/quan-ly.js"></script>
+</body>
+</html>
